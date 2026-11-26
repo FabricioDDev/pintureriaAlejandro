@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pinturería Alejandro II | Color, Obra y Piscinas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .paint-gradient { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #0284c7 100%); }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- Barra Superior de Urgencia / Beneficios -->
+    <div class="bg-amber-400 text-slate-950 text-xs sm:text-sm font-bold py-2 px-4 text-center">
+        🎨 ¡Preparación de colores en el acto! | 🚚 Envío GRATIS en compras mayores a $85.000 (Del Viso / Pilar / Ruta 8)
+    </div>
+
+    <!-- Header / Navegación -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white font-extrabold text-xl shadow-md">
+                    <i class="fa-solid fa-paint-roller"></i>
+                </div>
+                <div>
+                    <span class="font-extrabold text-lg sm:text-xl tracking-tight text-slate-900 block leading-none">PINTURERÍA ALEJANDRO II</span>
+                    <span class="text-[11px] text-slate-500 font-medium">Ruta 8 y 11 de Septiembre • Asesoramiento Profesional</span>
+                </div>
+            </div>
+
+            <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600">
+                <a href="#catalogo" class="hover:text-blue-600 transition">Catálogo</a>
+                <a href="#calculadora" class="hover:text-blue-600 transition flex items-center gap-1">
+                    <i class="fa-solid fa-calculator text-blue-600"></i> Calculadora
+                </a>
+                <a href="#opiniones" class="hover:text-blue-600 transition flex items-center gap-1">
+                    <i class="fa-solid fa-star text-amber-500"></i> Opiniones (4.9)
+                </a>
+                <a href="#ubicacion" class="hover:text-blue-600 transition">Sucursal</a>
+            </nav>
+
+            <!-- Botón Carrito -->
+            <button onclick="toggleCart()" class="relative bg-slate-900 hover:bg-blue-700 text-white px-4 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 transition shadow-md">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="hidden sm:inline">Mi Pedido</span>
+                <span id="cart-badge" class="bg-amber-400 text-slate-950 text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="paint-gradient text-white py-14 sm:py-20 px-4 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-10 items-center relative z-10">
+            <div>
+                <div class="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-3.5 py-1 text-xs font-semibold mb-5 text-amber-300">
+                    <i class="fa-solid fa-star"></i> 4.9/5 en Google • Distribuidor Plavicon, El Galgo y Sanyo
+                </div>
+                <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-4">
+                    Renová tu casa, obra o piscina sin gastar de más.
+                </h1>
+                <p class="text-slate-200 text-base sm:text-lg mb-8 max-w-xl">
+                    Calculá los litros exactos que necesitás, armá tu pedido con precios actualizados y recibilo en tu obra o retiralo listo por nuestra sucursal.
+                </p>
+                <div class="flex flex-wrap gap-3">
+                    <a href="#catalogo" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold px-6 py-3.5 rounded-xl shadow-lg transition flex items-center gap-2">
+                        Ver Ofertas y Catálogo <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="#calculadora" class="bg-white/10 hover:bg-white/20 border border-white/30 text-white font-bold px-6 py-3.5 rounded-xl transition flex items-center gap-2">
+                        <i class="fa-solid fa-calculator"></i> Calcular Litros
+                    </a>
+                </div>
+                
+                <!-- Trust Badges -->
+                <div class="grid grid-cols-3 gap-4 mt-10 pt-8 border-t border-white/15 text-xs sm:text-sm">
+                    <div>
+                        <p class="font-extrabold text-amber-400 text-lg">10% OFF</p>
+                        <p class="text-slate-300">Efectivo / Transferencia</p>
+                    </div>
+                    <div>
+                        <p class="font-extrabold text-amber-400 text-lg">+2.000</p>
+                        <p class="text-slate-300">Colores en el acto</p>
+                    </div>
+                    <div>
+                        <p class="font-extrabold text-amber-400 text-lg">En el día</p>
+                        <p class="text-slate-300">Entregas en la zona</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tarjeta Interactiva Rápida (Combo Estrella con Imagen de Pinturería) -->
+            <div class="bg-white text-slate-900 rounded-2xl overflow-hidden shadow-2xl border border-slate-100">
+                <div class="relative h-48 sm:h-56 bg-slate-200">
+                    <img src="https://images.pexels.com/photos/1669754/pexels-photo-1669754.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Latas de pintura, rodillos y pinceles de pinturería" class="w-full h-full object-cover">
+                    <div class="absolute top-3 left-3 bg-red-600 text-white text-xs font-extrabold px-3 py-1 rounded-full uppercase shadow">
+                        🔥 Combo Más Vendido
+                    </div>
+                    <div class="absolute bottom-3 right-3 bg-slate-900/80 backdrop-blur-xs text-white text-xs font-bold px-2.5 py-1 rounded-lg">
+                        ⭐ 4.9 (48 reseñas)
+                    </div>
+                </div>
+                <div class="p-6 sm:p-7">
+                    <h2 class="text-xl sm:text-2xl font-extrabold mb-1.5">Combo Pintura Completa + Kit El Galgo</h2>
+                    <p class="text-sm text-slate-600 mb-4">Látex Interior/Exterior Lavable 20L + Rodillo Antigota 22cm + Pincel N°15 + Cinta de Enmascarar.</p>
+                    
+                    <div class="bg-slate-50 rounded-xl p-3.5 mb-5 flex items-baseline justify-between border border-slate-200">
+                        <div>
+                            <span class="text-xs text-slate-400 line-through block">$118.500</span>
+                            <span class="text-3xl font-extrabold text-slate-900">$96.900</span>
+                        </div>
+                        <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-lg">¡Ahorrás $21.600!</span>
+                    </div>
+
+                    <button onclick="addComboToCart()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-extrabold py-3.5 rounded-xl shadow-md transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-cart-plus"></i> Agregar Combo al Pedido
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculadora de Litros Inteligente -->
+    <section id="calculadora" class="py-14 px-4 max-w-7xl mx-auto">
+        <div class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
+            <div class="bg-slate-900 text-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <span class="text-amber-400 text-xs font-extrabold uppercase tracking-wider">Herramienta Gratuita</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Calculadora de Pintura Exacta</h2>
+                    <p class="text-slate-300 text-sm mt-1">Evitá quedarte corto o comprar baldes de más. Calculá según superficie y manos.</p>
+                </div>
+                <i class="fa-solid fa-ruler-combined text-4xl text-amber-400 hidden sm:block"></i>
+            </div>
+
+            <div class="p-6 sm:p-8 grid lg:grid-cols-12 gap-8">
+                <!-- Inputs -->
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Ancho total de paredes (metros)</label>
+                            <input type="number" id="calc-width" value="12" min="1" step="0.5" oninput="calculatePaint()" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-600 focus:outline-none font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Alto de pared (metros)</label>
+                            <input type="number" id="calc-height" value="2.6" min="1" step="0.1" oninput="calculatePaint()" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-600 focus:outline-none font-bold">
+                        </div>
+                    </div>
+
+                    <div class="grid sm:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Tipo de Superficie</label>
+                            <select id="calc-surface" onchange="calculatePaint()" class="w-full px-3 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-600 font-semibold text-sm bg-white">
+                                <option value="10">Pared Lisa / Repintado (10 m²/L)</option>
+                                <option value="7">Revoque Nuevo / Absorbente (7 m²/L)</option>
+                                <option value="5">Texturado / Exterior Rugoso (5 m²/L)</option>
+                                <option value="8">Piscina / Impermeabilizante (8 m²/L)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Cantidad de Manos</label>
+                            <select id="calc-coats" onchange="calculatePaint()" class="w-full px-3 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-600 font-semibold text-sm bg-white">
+                                <option value="2" selected>2 Manos (Recomendado)</option>
+                                <option value="3">3 Manos (Cambio de color)</option>
+                                <option value="1">1 Mano (Mantenimiento)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Descontar Aberturas</label>
+                            <select id="calc-openings" onchange="calculatePaint()" class="w-full px-3 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-600 font-semibold text-sm bg-white">
+                                <option value="0">Sin aberturas (0 m²)</option>
+                                <option value="2" selected>1 Puerta (2 m²)</option>
+                                <option value="4">1 Puerta + 1 Ventana (4 m²)</option>
+                                <option value="7">Varias aberturas (7 m²)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resultado y Conversión Directa -->
+                <div class="lg:col-span-5 bg-blue-50 border border-blue-200 rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center border-b border-blue-200 pb-3 mb-3">
+                            <span class="text-sm font-semibold text-slate-600">Superficie neta a cubrir:</span>
+                            <span id="calc-area-result" class="font-extrabold text-slate-900">29.2 m²</span>
+                        </div>
+                        <div class="flex justify-between items-baseline mb-2">
+                            <span class="text-sm font-bold text-blue-900">Litros Totales Necesarios:</span>
+                            <span id="calc-liters-result" class="text-3xl font-extrabold text-blue-700">6 Litros</span>
+                        </div>
+                        <p id="calc-recommendation" class="text-xs font-semibold text-slate-700 bg-white p-3 rounded-xl border border-blue-100 mt-3">
+                            💡 <strong>Envase sugerido:</strong> 2 latas de 4 Litros (o 1 lata de 10 Litros).
+                        </p>
+                    </div>
+
+                    <button onclick="addCalculatedToCart()" class="mt-5 w-full bg-slate-900 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-xl transition flex items-center justify-center gap-2 text-sm shadow">
+                        <i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i> Cargar recomendación al carrito
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catálogo de Productos -->
+    <section id="catalogo" class="py-10 px-4 max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Catálogo de Productos</h2>
+                <p class="text-slate-600 text-sm mt-1">Seleccioná tus productos y sumalos al pedido para coordinar por WhatsApp.</p>
+            </div>
+
+            <!-- Buscador -->
+            <div class="relative">
+                <i class="fa-solid fa-search absolute left-3.5 top-3.5 text-slate-400 text-sm"></i>
+                <input type="text" id="search-input" onkeyup="filterProducts()" placeholder="Buscar látex, rodillo, piscinas..." class="pl-9 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm w-full sm:w-72 focus:ring-2 focus:ring-blue-600 focus:outline-none bg-white">
+            </div>
+        </div>
+
+        <!-- Pestañas de Categorías -->
+        <div class="flex gap-2 overflow-x-auto pb-4 mb-6" id="category-filters">
+            <button onclick="setCategory('todos', this)" class="cat-btn active bg-slate-900 text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition">Todos</button>
+            <button onclick="setCategory('interior-exterior', this)" class="cat-btn bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition">Látex Interior / Exterior</button>
+            <button onclick="setCategory('impermeabilizantes', this)" class="cat-btn bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition">Techos e Impermeabilizantes</button>
+            <button onclick="setCategory('piscinas', this)" class="cat-btn bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition">Piscinas (Sanyo / Plavicon)</button>
+            <button onclick="setCategory('accesorios', this)" class="cat-btn bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition">Rodillos y Pinceles El Galgo</button>
+        </div>
+
+        <!-- Grilla de Productos (Renderizada con JS) -->
+        <div id="products-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Productos inyectados dinámicamente -->
+        </div>
+    </section>
+
+    <!-- Sección Sistema Tintométrico -->
+    <section id="tintometria" class="py-10 px-4 max-w-7xl mx-auto">
+        <div class="bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200 rounded-3xl p-6 sm:p-10 flex flex-col lg:flex-row items-center justify-between gap-8">
+            <div class="max-w-2xl">
+                <span class="bg-amber-400 text-slate-950 text-xs font-extrabold px-3 py-1 rounded-full uppercase">Sistema Tintométrico en Sucursal</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3 mb-2">¿Buscás un tono exacto de catálogo?</h2>
+                <p class="text-slate-700 text-sm sm:text-base">
+                    Preparamos en el momento cualquier color de cartilla (Blanco Mate, Beige, Arena, Gris Cemento, Tonos Pastel o Intensos). Elegí una muestra orientativa para sumarla a las notas de tu pedido.
+                </p>
+                <div class="flex flex-wrap gap-3 mt-5">
+                    <button onclick="selectTintColor('Blanco Mate / Preparado 101')" class="flex items-center gap-2 bg-white border border-slate-300 px-3 py-1.5 rounded-full text-xs font-bold hover:border-blue-600 transition shadow-sm">
+                        <span class="w-4 h-4 rounded-full bg-[#f8f7f2] border border-slate-300"></span> Blanco Mate 101
+                    </button>
+                    <button onclick="selectTintColor('Arena / Beige Cálido')" class="flex items-center gap-2 bg-white border border-slate-300 px-3 py-1.5 rounded-full text-xs font-bold hover:border-blue-600 transition shadow-sm">
+                        <span class="w-4 h-4 rounded-full bg-[#b59e7a]"></span> Beige / Arena
+                    </button>
+                    <button onclick="selectTintColor('Gris Nórdico / Cemento')" class="flex items-center gap-2 bg-white border border-slate-300 px-3 py-1.5 rounded-full text-xs font-bold hover:border-blue-600 transition shadow-sm">
+                        <span class="w-4 h-4 rounded-full bg-[#8c929a]"></span> Gris Cemento
+                    </button>
+                    <button onclick="selectTintColor('Azul Caribe Piscinas')" class="flex items-center gap-2 bg-white border border-slate-300 px-3 py-1.5 rounded-full text-xs font-bold hover:border-blue-600 transition shadow-sm">
+                        <span class="w-4 h-4 rounded-full bg-[#0284c7]"></span> Azul Piscina
+                    </button>
+                </div>
+            </div>
+            <div class="shrink-0">
+                <a href="https://wa.me/5491136586205?text=Hola%20Pinturer%C3%ADa%20Alejandro%20II!%20Quiero%20consultar%20por%20la%20preparaci%C3%B3n%20de%20un%20color%20a%20medida." target="_blank" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-6 py-4 rounded-2xl shadow-lg flex items-center gap-3 transition">
+                    <i class="fa-brands fa-whatsapp text-2xl"></i>
+                    <div class="text-left">
+                        <span class="block text-xs font-normal opacity-90">Asesoramiento directo</span>
+                        <span class="text-sm">Consultar Color por WhatsApp</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE OPINIONES DE CLIENTES (Solo lectura, diseño limpio) -->
+    <section id="opiniones" class="py-14 px-4 max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+                <div class="inline-flex items-center gap-2 bg-amber-100 text-amber-800 text-xs font-extrabold px-3 py-1 rounded-full mb-2">
+                    <i class="fa-solid fa-award"></i> Reseñas Verificadas
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Lo que dicen nuestros clientes</h2>
+                <p class="text-slate-600 text-sm mt-1">Vecinos, pintores y contratistas de Del Viso y Pilar que confían en Pinturería Alejandro II.</p>
+            </div>
+            <div class="bg-white border border-slate-200 px-5 py-3 rounded-2xl flex items-center gap-4 shadow-2xs">
+                <span class="text-3xl font-extrabold text-slate-900">4.9</span>
+                <div>
+                    <div class="text-amber-400 text-sm">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <span class="text-xs text-slate-500 font-semibold">Basado en +120 clientes en Google</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Grilla de Reseñas a ancho completo -->
+        <div id="reviews-list" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <!-- Reseñas renderizadas por JS -->
+        </div>
+    </section>
+
+    <!-- Ubicación y Footer -->
+    <footer id="ubicacion" class="bg-slate-900 text-slate-300 py-12 px-4 mt-10">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-8">
+            <div>
+                <h3 class="text-white font-extrabold text-lg mb-3">Pinturería Alejandro II</h3>
+                <p class="text-sm text-slate-400 mb-4">Tu pinturería de confianza. Productos de primera línea para hogar, obra, herrería y piscinas con atención personalizada.</p>
+                <p class="text-sm font-semibold text-white"><i class="fa-solid fa-location-dot text-amber-400 mr-2"></i> Ruta 8 y 11 de Septiembre, Zona Norte</p>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-3">Horarios de Atención</h4>
+                <ul class="text-sm space-y-1.5 text-slate-400">
+                    <li>Lunes a Viernes: 08:00 a 18:00 hs</li>
+                    <li>Sábados: 08:00 a 13:30 hs</li>
+                    <li class="text-amber-400 font-semibold pt-1">Entregas a domicilio programadas en el día</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-3">Contacto Directo</h4>
+                <a href="https://wa.me/5491136586205" target="_blank" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-2.5 rounded-xl text-sm transition mb-3">
+                    <i class="fa-brands fa-whatsapp text-lg"></i> 11 3658-6205
+                </a>
+                <p class="text-xs text-slate-500">Precios sujetos a actualización. Confirmá stock y promociones bancarias vigentes al enviar tu pedido.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botón Flotante WhatsApp -->
+    <a href="https://wa.me/5491136586205?text=Hola%20Pinturer%C3%ADa%20Alejandro%20II!%20Tengo%20una%20consulta." target="_blank" class="fixed bottom-5 right-5 z-30 bg-emerald-500 hover:bg-emerald-600 text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center text-3xl transition hover:scale-110" title="Chatear por WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- DRAWER LATERAL DEL CARRITO Y CHECKOUT WHATSAPP -->
+    <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-50 hidden"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        
+        <!-- Header Carrito -->
+        <div class="p-5 bg-slate-900 text-white flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-cart-shopping text-amber-400"></i>
+                <h3 class="font-extrabold text-lg">Tu Pedido</h3>
+            </div>
+            <button onclick="toggleCart()" class="text-slate-400 hover:text-white text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Barra de Envío Gratis Gamificada -->
+        <div class="bg-blue-50 px-5 py-3 border-b border-blue-100">
+            <p id="free-shipping-text" class="text-xs font-bold text-blue-900 mb-1.5">Sumá $85.000 para Envío GRATIS</p>
+            <div class="w-full bg-blue-200 rounded-full h-2">
+                <div id="free-shipping-bar" class="bg-blue-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- Lista de Items + Formulario de Checkout -->
+        <div class="flex-1 overflow-y-auto p-5 space-y-6">
+            
+            <!-- Items del carrito -->
+            <div id="cart-items-container" class="space-y-3"></div>
+
+            <!-- Cross-selling rápido en carrito -->
+            <div id="cart-upsell" class="bg-amber-50 border border-amber-200 rounded-xl p-3 flex items-center justify-between gap-3">
+                <div>
+                    <span class="text-[10px] font-extrabold uppercase text-amber-800 block">¿Te falta herramienta?</span>
+                    <p class="text-xs font-bold text-slate-900">Kit Rodillo El Galgo + Cinta ($8.900)</p>
+                </div>
+                <button onclick="addProductToCart(99)" class="bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold px-3 py-1.5 rounded-lg shrink-0">
+                    + Sumar
+                </button>
+            </div>
+
+            <!-- Datos del Cliente y Pago para WhatsApp -->
+            <div id="checkout-form" class="border-t border-slate-200 pt-5 space-y-4">
+                <h4 class="font-extrabold text-sm text-slate-900 uppercase tracking-wider">Datos para coordinar entrega</h4>
+                
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Tu Nombre *</label>
+                    <input type="text" id="client-name" placeholder="Ej: Juan Pérez" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-blue-600 focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Modalidad de Entrega *</label>
+                    <select id="delivery-method" onchange="toggleAddressField()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold bg-white">
+                        <option value="Retiro en Sucursal (Ruta 8 y 11 de Septiembre)">🏪 Retiro en Sucursal (Sin cargo)</option>
+                        <option value="Envío a Domicilio">🚚 Envío a Domicilio</option>
+                    </select>
+                </div>
+
+                <div id="address-container" class="hidden">
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Dirección y Localidad *</label>
+                    <input type="text" id="client-address" placeholder="Ej: Calle 123, Del Viso / Pilar" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-blue-600 focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Medio de Pago Preferido *</label>
+                    <select id="payment-method" onchange="updateCartUI()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold bg-white">
+                        <option value="Efectivo en Local/Entrega (10% OFF)">💵 Efectivo (10% de descuento aplicado)</option>
+                        <option value="Transferencia Bancaria (5% OFF)">🏦 Transferencia Bancaria (5% OFF)</option>
+                        <option value="Mercado Pago / Tarjeta de Débito o Crédito">💳 Mercado Pago / Tarjetas</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Aclaraciones / Color a preparar (Opcional)</label>
+                    <textarea id="client-notes" rows="2" placeholder="Ej: Quiero el látex en color Blanco Mate 101 o Arena..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-blue-600 focus:outline-none"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Carrito con Total y Botón WhatsApp -->
+        <div class="p-5 bg-slate-50 border-t border-slate-200 space-y-3">
+            <div class="space-y-1 text-sm">
+                <div class="flex justify-between text-slate-600">
+                    <span>Subtotal:</span>
+                    <span id="cart-subtotal" class="font-semibold">$0</span>
+                </div>
+                <div id="discount-row" class="flex justify-between text-emerald-600 font-bold hidden">
+                    <span>Descuento medio de pago:</span>
+                    <span id="cart-discount">-$0</span>
+                </div>
+                <div class="flex justify-between text-lg font-extrabold text-slate-900 pt-1 border-t border-slate-200">
+                    <span>Total Estimado:</span>
+                    <span id="cart-total">$0</span>
+                </div>
+            </div>
+
+            <button onclick="sendOrderToWhatsApp()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3.5 px-4 rounded-xl shadow-lg transition flex items-center justify-center gap-2 text-base">
+                <i class="fa-brands fa-whatsapp text-xl"></i> Enviar Pedido por WhatsApp
+            </button>
+        </div>
+    </aside>
+
+    <!-- Notificación Toast -->
+    <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 z-50">
+        Producto agregado al carrito
+    </div>
+
+    <script>
+        const WHATSAPP_NUMBER = "5491136586205";
+        const FREE_SHIPPING_THRESHOLD = 85000;
+
+        // PRODUCTOS CON IMÁGENES ESPECÍFICAS DE PINTURERÍA Y OBRA
+        const products = [
+            {
+                id: 1,
+                name: "Plavicon Látex Interior Mate Lavable 20L",
+                category: "interior-exterior",
+                brand: "Plavicon",
+                size: "20 Litros",
+                price: 78500,
+                oldPrice: 86000,
+                badge: "Más Vendido",
+                rating: "4.9",
+                reviewsCount: 64,
+                image: "https://images.pexels.com/photos/6474475/pexels-photo-6474475.jpeg?auto=compress&cs=tinysrgb&w=600",
+                color: "bg-blue-100 text-blue-700"
+            },
+            {
+                id: 2,
+                name: "Plavicon Frente y Muros Impermeable 20L",
+                category: "interior-exterior",
+                brand: "Plavicon",
+                size: "20 Litros",
+                price: 89900,
+                oldPrice: 98000,
+                badge: "Alta Resistencia",
+                rating: "4.8",
+                reviewsCount: 39,
+                image: "https://images.pexels.com/photos/5691622/pexels-photo-5691622.jpeg?auto=compress&cs=tinysrgb&w=600",
+                color: "bg-indigo-100 text-indigo-700"
+            },
+            {
+                id: 3,
+                name: "Plavicon Fibrado Techos Poliuretánico 20L",
+                category: "impermeabilizantes",
+                brand: "Plavicon",
+                size: "20 Litros",
+                price: 94500,
+                oldPrice: 105000,
+                badge: "10 Años Garantía",
+                rating: "5.0",
+                reviewsCount: 52,
+                image: "https://images.pexels.com/photos/6474343/pexels-photo-6474343.jpeg?auto=compress&cs=tinysrgb&w=600",
+                color: "bg-amber-100 text-amber-700"
+            },
+            {
+                id: 4,
+                name: "Pintura para Piscinas Sanyo Caucho Clorado 10L",
+                category: "piscinas",
+                brand: "Sanyo",
+                size: "10 Litros",
+                price: 68900,
+                oldPrice: 75000,
+                badge: "Temporada Pileta",
+                rating: "4.9",
+                reviewsCount: 41,
+                image: "https://images.pexels.com/photos/261102/pexels-photo-261102.jpeg?auto=compress&cs=tinysrgb&w=600",
+                color: "bg-cyan-100 text-cyan-700"
+            },
+            {
+                id: 5,
+                name: "Plavicon Piscinas Base Acuosa Azul 20L",
+                category: "piscinas",
+                brand: "Plavicon",
+                size: "20 Litros",
+                price: 92000,
+                oldPrice: null,
+                badge: "Secado Rápido",
+                rating: "4.8",
+                reviewsCount: 27,
+                image: "https://images.pexels.com/photos/1267320/pexels-photo-1267320.jpeg?auto=compress&cs=tinysrgb&w=600",
+                color: "bg-sky-100 text-sky-700"
+            },
+            {
+                id: 6,
+                name: "Látex Interior Blanco Mate 4L (Recorte / Ambiente)",
+                category: "interior-exterior",
+                brand: "Plavicon",
+                size: "4 Litros",
+                price: 19800,
+                oldPrice: 22500,
+                badge: "Ideal Habitación",
+                rating: "4.9",
+                reviewsCount: 33,
+                image: "https://images.pexels.com/photos/4792509/pexels-photo-4792509.jpeg?auto=compress&cs=tinysrgb&w=600",
+                color: "bg-slate-100 text-slate-700"
+            },
+            {
+                id: 7,
+                name: "Rodillo El Galgo Antigota Profesional 22cm",
+                category: "accesorios",
+                brand: "El Galgo",
+                size: "22 cm",
+                price: 9500,
+                oldPrice: 11200,
+                badge: "No Salpica",
+                rating: "5.0",
+                reviewsCount: 85,
+                image: "https://images.pexels.com/photos/6474471/pexels-photo-6474471.jpeg?auto=compress&cs=tinysrgb&w=600",
+                color: "bg-yellow-100 text-yellow-700"
+            },
+            {
+                id: 8,
+                name: "Set Pinceles El Galgo Virola N°10 + N°15 + N°20",
+                category: "accesorios",
+                brand: "El Galgo",
+                size: "Pack x3",
+                price: 11400,
+                oldPrice: null,
+                badge: "Cerda Seleccionada",
+                rating: "4.9",
+                reviewsCount: 47,
+                image: "https://images.pexels.com/photos/5691659/pexels-photo-5691659.jpeg?auto=compress&cs=tinysrgb&w=600",
+                color: "bg-orange-100 text-orange-700"
+            },
+            {
+                id: 99,
+                name: "Kit Rodillo El Galgo + Cinta Enmascarar",
+                category: "accesorios",
+                brand: "El Galgo",
+                size: "Combo",
+                price: 8900,
+                oldPrice: 11500,
+                image: "https://images.pexels.com/photos/6474471/pexels-photo-6474471.jpeg?auto=compress&cs=tinysrgb&w=600",
+                hiddenInGrid: true
+            },
+            {
+                id: 100,
+                name: "Combo Pintura Completa 20L + Kit El Galgo",
+                category: "interior-exterior",
+                brand: "Plavicon + El Galgo",
+                size: "Combo 20L",
+                price: 96900,
+                oldPrice: 118500,
+                image: "https://images.pexels.com/photos/1669754/pexels-photo-1669754.jpeg?auto=compress&cs=tinysrgb&w=600",
+                hiddenInGrid: true
+            }
+        ];
+
+        // OPINIONES DE CLIENTES
+        const reviews = [
+            {
+                name: "Carlos Méndez",
+                role: "Pintor de Obra • Del Viso",
+                stars: 5,
+                product: "Plavicon Látex Interior 20L",
+                comment: "Siempre compro acá para mis obras sobre Ruta 8. Tienen los mejores precios de la zona, el poder cubritivo del Plavicon es impecable y nunca te dejan a pata con el stock.",
+                date: "Hace 2 días"
+            },
+            {
+                name: "Valeria Sosa",
+                role: "Vecina de Pilar",
+                stars: 5,
+                product: "Pintura para Piscinas Sanyo 10L",
+                comment: "Usé la calculadora de la web para ver cuántos litros llevaba la pileta y le pegó justo. Armé el pedido por WhatsApp y a la tarde ya lo tenía en casa. ¡Súper recomendables!",
+                date: "Hace 1 semana"
+            },
+            {
+                name: "Jorge Luis Pereyra",
+                role: "Cliente Verificado",
+                stars: 5,
+                product: "Color Preparado a Medida (Arena)",
+                comment: "Fui con una muestra de tela para sacar un tono beige y en el momento me lo prepararon idéntico. Excelente predisposición para asesorar sin querer venderte de más.",
+                date: "Hace 2 semanas"
+            },
+            {
+                name: "Luciana Benítez",
+                role: "Cliente Verificado",
+                stars: 5,
+                product: "Combo Pintura 20L + Kit El Galgo",
+                comment: "Aproveché el descuento en efectivo y el envío gratis. El rodillo antigota El Galgo es un viaje de ida, pintamos todo el living en un sábado sin manchar el piso.",
+                date: "Hace 3 semanas"
+            }
+        ];
+
+        let cart = [];
+        let currentCategory = 'todos';
+        let lastCalculatedLiters = 6;
+
+        const formatARS = (num) => "$" + Math.round(num).toLocaleString('es-AR');
+
+        // RENDERIZAR CATÁLOGO CON IMÁGENES Y ESTRELLAS
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            const search = document.getElementById('search-input').value.toLowerCase();
+            grid.innerHTML = '';
+
+            const filtered = products.filter(p => {
+                if (p.hiddenInGrid) return false;
+                const matchCat = currentCategory === 'todos' || p.category === currentCategory;
+                const matchSearch = p.name.toLowerCase().includes(search) || p.brand.toLowerCase().includes(search);
+                return matchCat && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-10 text-slate-500 font-semibold">No encontramos productos con esa búsqueda. ¡Consultanos por WhatsApp que seguro lo tenemos en el local!</div>`;
+                return;
+            }
+
+            filtered.forEach(p => {
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col justify-between hover:shadow-xl transition group";
+                card.innerHTML = `
+                    <div>
+                        <div class="relative h-48 bg-slate-100 overflow-hidden">
+                            <img src="${p.image}" alt="${p.name}" loading="lazy"
+                                onerror="this.src='https://placehold.co/600x400/e2e8f0/1e293b?text=${encodeURIComponent(p.brand)}'"
+                                class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <span class="absolute top-3 left-3 text-[11px] font-extrabold uppercase px-2.5 py-1 rounded-lg shadow-xs ${p.color}">${p.brand}</span>
+                            ${p.badge ? `<span class="absolute top-3 right-3 text-[11px] font-bold text-slate-900 bg-white/95 backdrop-blur-xs px-2 py-0.5 rounded-md shadow-xs">${p.badge}</span>` : ''}
+                        </div>
+                        <div class="p-5 pb-3">
+                            <div class="flex items-center gap-1 text-xs font-bold text-amber-500 mb-1.5">
+                                <i class="fa-solid fa-star"></i>
+                                <span class="text-slate-800">${p.rating}</span>
+                                <span class="text-slate-400 font-normal">(${p.reviewsCount} opiniones)</span>
+                            </div>
+                            <h3 class="font-bold text-slate-900 text-base leading-snug mb-1">${p.name}</h3>
+                            <p class="text-xs text-slate-500 font-medium">Presentación: ${p.size}</p>
+                        </div>
+                    </div>
+                    <div class="p-5 pt-3 border-t border-slate-100">
+                        <div class="flex items-baseline gap-2 mb-3">
+                            <span class="text-xl font-extrabold text-slate-900">${formatARS(p.price)}</span>
+                            ${p.oldPrice ? `<span class="text-xs text-slate-400 line-through">${formatARS(p.oldPrice)}</span>` : ''}
+                        </div>
+                        <button onclick="addProductToCart(${p.id})" class="w-full bg-slate-900 hover:bg-blue-600 text-white font-bold py-2.5 rounded-xl text-sm transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-plus"></i> Agregar al Pedido
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // RENDERIZAR OPINIONES
+        function renderReviews() {
+            const list = document.getElementById('reviews-list');
+            list.innerHTML = reviews.map(r => {
+                const starsHTML = Array(r.stars).fill('<i class="fa-solid fa-star"></i>').join('');
+                return `
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="text-amber-400 text-xs">${starsHTML}</div>
+                                <span class="text-[11px] text-slate-400 font-medium">${r.date}</span>
+                            </div>
+                            <p class="text-sm text-slate-700 italic mb-4">"${r.comment}"</p>
+                        </div>
+                        <div class="border-t border-slate-100 pt-3 flex items-center justify-between gap-2">
+                            <div class="min-w-0">
+                                <p class="text-xs font-extrabold text-slate-900 truncate">${r.name}</p>
+                                <p class="text-[11px] text-slate-500 truncate">${r.role}</p>
+                            </div>
+                            ${r.product ? `<span class="text-[10px] font-bold bg-blue-50 text-blue-700 px-2 py-1 rounded-md max-w-[120px] truncate shrink-0">${r.product}</span>` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function setCategory(cat, btn) {
+            currentCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach(b => {
+                b.classList.remove('bg-slate-900', 'text-white');
+                b.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+            });
+            btn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+            btn.classList.add('bg-slate-900', 'text-white');
+            renderProducts();
+        }
+
+        function filterProducts() {
+            renderProducts();
+        }
+
+        // CALCULADORA DE LITROS
+        function calculatePaint() {
+            const width = parseFloat(document.getElementById('calc-width').value) || 0;
+            const height = parseFloat(document.getElementById('calc-height').value) || 0;
+            const yieldPerLiter = parseFloat(document.getElementById('calc-surface').value) || 10;
+            const coats = parseInt(document.getElementById('calc-coats').value) || 2;
+            const openings = parseFloat(document.getElementById('calc-openings').value) || 0;
+
+            const netArea = Math.max(0, (width * height) - openings);
+            const totalLiters = Math.ceil((netArea / yieldPerLiter) * coats);
+            lastCalculatedLiters = totalLiters;
+
+            document.getElementById('calc-area-result').innerText = netArea.toFixed(1) + " m²";
+            document.getElementById('calc-liters-result').innerText = totalLiters + (totalLiters === 1 ? " Litro" : " Litros");
+
+            let rec = "";
+            if (totalLiters <= 4) {
+                rec = "1 lata de 4 Litros (te alcanza justo y sobra para retoques).";
+            } else if (totalLiters <= 8) {
+                rec = "2 latas de 4 Litros (o 1 lata de 10 Litros).";
+            } else if (totalLiters <= 20) {
+                rec = "1 balde de 20 Litros (mejor precio por litro).";
+            } else {
+                const buckets20 = Math.floor(totalLiters / 20);
+                const rem = totalLiters % 20;
+                rec = `${buckets20} balde(s) de 20L` + (rem > 0 ? ` + ${Math.ceil(rem/4)} lata(s) de 4L.` : ".");
+            }
+
+            document.getElementById('calc-recommendation').innerHTML = `💡 <strong>Envase sugerido:</strong> ${rec}`;
+        }
+
+        function addCalculatedToCart() {
+            if (lastCalculatedLiters <= 8) {
+                const qty4L = Math.ceil(lastCalculatedLiters / 4);
+                for (let i = 0; i < qty4L; i++) addProductToCart(6, false);
+            } else {
+                const qty20L = Math.max(1, Math.round(lastCalculatedLiters / 20));
+                for (let i = 0; i < qty20L; i++) addProductToCart(1, false);
+            }
+            showToast("¡Envases recomendados cargados al pedido!");
+            toggleCart(true);
+        }
+
+        // LÓGICA DEL CARRITO
+        function addProductToCart(id, notify = true) {
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+
+            const existing = cart.find(item => item.id === id);
+            if (existing) {
+                existing.qty++;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+
+            updateCartUI();
+            if (notify) showToast(`Agregaste: ${product.name}`);
+        }
+
+        function addComboToCart() {
+            addProductToCart(100, false);
+            showToast("¡Combo Estrella agregado!");
+            toggleCart(true);
+        }
+
+        function changeQty(id, delta) {
+            const idx = cart.findIndex(item => item.id === id);
+            if (idx === -1) return;
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) {
+                cart.splice(idx, 1);
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cart-items-container');
+            const badge = document.getElementById('cart-badge');
+            const totalItems = cart.reduce((acc, item) => acc + item.qty, 0);
+            badge.innerText = totalItems;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-8 bg-slate-50 rounded-2xl border border-dashed border-slate-300">
+                        <i class="fa-solid fa-paint-roller text-3xl text-slate-300 mb-2"></i>
+                        <p class="text-sm font-bold text-slate-600">Tu pedido está vacío</p>
+                        <p class="text-xs text-slate-400 mt-1">Agregá productos del catálogo o usá la calculadora.</p>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = cart.map(item => `
+                    <div class="flex items-center gap-3 bg-white p-2.5 rounded-xl border border-slate-200 shadow-2xs">
+                        <img src="${item.image}" alt="${item.name}" class="w-12 h-12 rounded-lg object-cover bg-slate-100 shrink-0">
+                        <div class="flex-1 min-w-0">
+                            <h5 class="text-xs font-bold text-slate-900 truncate">${item.name}</h5>
+                            <span class="text-xs font-extrabold text-blue-600">${formatARS(item.price * item.qty)}</span>
+                        </div>
+                        <div class="flex items-center gap-1.5 bg-slate-100 rounded-lg p-1">
+                            <button onclick="changeQty(${item.id}, -1)" class="w-6 h-6 rounded bg-white text-slate-700 font-bold text-xs shadow-2xs">-</button>
+                            <span class="text-xs font-extrabold px-1">${item.qty}</span>
+                            <button onclick="changeQty(${item.id}, 1)" class="w-6 h-6 rounded bg-white text-slate-700 font-bold text-xs shadow-2xs">+</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            const subtotal = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
+            const paymentMethod = document.getElementById('payment-method').value;
+            
+            let discountRate = 0;
+            if (paymentMethod.includes("10%")) discountRate = 0.10;
+            else if (paymentMethod.includes("5%")) discountRate = 0.05;
+
+            const discountAmount = subtotal * discountRate;
+            const finalTotal = subtotal - discountAmount;
+
+            document.getElementById('cart-subtotal').innerText = formatARS(subtotal);
+            
+            const discountRow = document.getElementById('discount-row');
+            if (discountAmount > 0) {
+                discountRow.classList.remove('hidden');
+                document.getElementById('cart-discount').innerText = "-" + formatARS(discountAmount);
+            } else {
+                discountRow.classList.add('hidden');
+            }
+
+            document.getElementById('cart-total').innerText = formatARS(finalTotal);
+
+            const shippingBar = document.getElementById('free-shipping-bar');
+            const shippingText = document.getElementById('free-shipping-text');
+            const pct = Math.min(100, (subtotal / FREE_SHIPPING_THRESHOLD) * 100);
+            shippingBar.style.width = pct + "%";
+
+            if (subtotal >= FREE_SHIPPING_THRESHOLD) {
+                shippingText.innerHTML = "🎉 ¡Tenés <span class='text-emerald-600 underline'>ENVÍO GRATIS</span> desbloqueado en Zona Norte!";
+                shippingBar.classList.replace('bg-blue-600', 'bg-emerald-500');
+            } else {
+                const missing = FREE_SHIPPING_THRESHOLD - subtotal;
+                shippingText.innerText = `Sumá ${formatARS(missing)} más para desbloquear Envío GRATIS`;
+                shippingBar.classList.replace('bg-emerald-500', 'bg-blue-600');
+            }
+        }
+
+        function toggleCart(forceOpen = false) {
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('cart-overlay');
+            const isClosed = drawer.classList.contains('translate-x-full');
+
+            if (forceOpen || isClosed) {
+                drawer.classList.remove('translate-x-full');
+                overlay.classList.remove('hidden');
+            } else {
+                drawer.classList.add('translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        }
+
+        function toggleAddressField() {
+            const method = document.getElementById('delivery-method').value;
+            const addrContainer = document.getElementById('address-container');
+            if (method.includes("Domicilio")) {
+                addrContainer.classList.remove('hidden');
+            } else {
+                addrContainer.classList.add('hidden');
+            }
+        }
+
+        function selectTintColor(colorName) {
+            const notes = document.getElementById('client-notes');
+            notes.value = `Color tintométrico elegido: ${colorName}. ` + notes.value;
+            showToast(`Tono "${colorName}" anotado en tu pedido`);
+            toggleCart(true);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.innerText = msg;
+            toast.classList.remove('opacity-0');
+            setTimeout(() => toast.classList.add('opacity-0'), 2500);
+        }
+
+        // ENVÍO DE PEDIDO A WHATSAPP
+        function sendOrderToWhatsApp() {
+            if (cart.length === 0) {
+                alert("Agregá al menos un producto a tu pedido antes de enviarlo por WhatsApp.");
+                return;
+            }
+
+            const name = document.getElementById('client-name').value.trim();
+            if (!name) {
+                alert("Por favor ingresá tu nombre para armar el pedido.");
+                document.getElementById('client-name').focus();
+                return;
+            }
+
+            const delivery = document.getElementById('delivery-method').value;
+            const address = document.getElementById('client-address').value.trim();
+            if (delivery.includes("Domicilio") && !address) {
+                alert("Por favor ingresá tu dirección para el envío a domicilio.");
+                document.getElementById('client-address').focus();
+                return;
+            }
+
+            const payment = document.getElementById('payment-method').value;
+            const notes = document.getElementById('client-notes').value.trim();
+
+            const subtotal = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
+            let discountRate = payment.includes("10%") ? 0.10 : (payment.includes("5%") ? 0.05 : 0);
+            const finalTotal = subtotal - (subtotal * discountRate);
+
+            let msg = `🎨 *NUEVO PEDIDO WEB - PINTURERÍA ALEJANDRO II*\n`;
+            msg += `━━━━━━━━━━━━━━━━━━━━\n`;
+            msg += `👤 *Cliente:* ${name}\n`;
+            msg += `🚚 *Entrega:* ${delivery}\n`;
+            if (delivery.includes("Domicilio")) {
+                msg += `📍 *Dirección:* ${address}\n`;
+            }
+            msg += `💳 *Medio de Pago:* ${payment}\n`;
+            msg += `━━━━━━━━━━━━━━━━━━━━\n`;
+            msg += `🛒 *DETALLE DEL PEDIDO:*\n`;
+
+            cart.forEach(item => {
+                msg += `• ${item.qty}x ${item.name} — ${formatARS(item.price * item.qty)}\n`;
+            });
+
+            msg += `━━━━━━━━━━━━━━━━━━━━\n`;
+            msg += `💰 *Subtotal:* ${formatARS(subtotal)}\n`;
+            if (discountRate > 0) {
+                msg += `🏷️ *Descuento aplicado:* -${formatARS(subtotal * discountRate)}\n`;
+            }
+            msg += `✅ *TOTAL ESTIMADO: ${formatARS(finalTotal)}*\n`;
+
+            if (notes) {
+                msg += `\n📝 *Notas / Color:* ${notes}\n`;
+            }
+
+            msg += `\n_Enviado desde la web oficial_`;
+
+            const encodedMsg = encodeURIComponent(msg);
+            const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMsg}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // INICIALIZACIÓN
+        renderProducts();
+        renderReviews();
+        calculatePaint();
+        updateCartUI();
+    </script>
+</body>
+</html>
