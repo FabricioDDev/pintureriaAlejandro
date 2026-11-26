@@ -10,54 +10,80 @@
         @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
         body { font-family: 'Plus Jakarta Sans', sans-serif; }
         .paint-gradient { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #0284c7 100%); }
+        /* Ocultar barra de scroll horizontal en el menú móvil */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800">
 
-    <!-- Barra Superior de Urgencia / Beneficios -->
-    <div class="bg-amber-400 text-slate-950 text-xs sm:text-sm font-bold py-2 px-4 text-center">
-        🎨 ¡Preparación de colores en el acto! | 🚚 Envío GRATIS en compras mayores a $85.000 (Del Viso / Pilar / Ruta 8)
+    <!-- Barra Superior de Urgencia / Beneficios (con mejor aire vertical en móvil) -->
+    <div class="bg-amber-400 text-slate-950 text-[11px] sm:text-sm font-bold py-2.5 px-4 text-center leading-relaxed">
+        🎨 ¡Colores en el acto! <span class="mx-1.5 opacity-50">|</span> 🚚 Envío GRATIS +$85.000 (Del Viso / Pilar)
     </div>
 
-    <!-- Header / Navegación -->
+    <!-- Header / Navegación Optimizado para Móvil y Desktop -->
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white font-extrabold text-xl shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-0 sm:h-20 flex items-center justify-between gap-3">
+            
+            <!-- Logo + Nombre (con min-w-0 para evitar que empuje al carrito) -->
+            <a href="#" class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-blue-600 flex items-center justify-center text-white font-extrabold text-lg sm:text-xl shadow-md shrink-0">
                     <i class="fa-solid fa-paint-roller"></i>
                 </div>
-                <div>
-                    <span class="font-extrabold text-lg sm:text-xl tracking-tight text-slate-900 block leading-none">PINTURERÍA ALEJANDRO II</span>
-                    <span class="text-[11px] text-slate-500 font-medium">Ruta 8 y 11 de Septiembre • Asesoramiento Profesional</span>
+                <div class="min-w-0">
+                    <span class="font-extrabold text-sm sm:text-xl tracking-tight text-slate-900 block truncate">
+                        PINTURERÍA ALEJANDRO II
+                    </span>
+                    <span class="text-[11px] sm:text-xs text-slate-500 font-medium block truncate">
+                        Ruta 8 y 11 de Septiembre
+                    </span>
                 </div>
-            </div>
+            </a>
 
-            <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600">
+            <!-- Navegación Desktop -->
+            <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600 shrink-0">
                 <a href="#catalogo" class="hover:text-blue-600 transition">Catálogo</a>
-                <a href="#calculadora" class="hover:text-blue-600 transition flex items-center gap-1">
+                <a href="#calculadora" class="hover:text-blue-600 transition flex items-center gap-1.5">
                     <i class="fa-solid fa-calculator text-blue-600"></i> Calculadora
                 </a>
-                <a href="#opiniones" class="hover:text-blue-600 transition flex items-center gap-1">
+                <a href="#opiniones" class="hover:text-blue-600 transition flex items-center gap-1.5">
                     <i class="fa-solid fa-star text-amber-500"></i> Opiniones (4.9)
                 </a>
                 <a href="#ubicacion" class="hover:text-blue-600 transition">Sucursal</a>
             </nav>
 
-            <!-- Botón Carrito -->
-            <button onclick="toggleCart()" class="relative bg-slate-900 hover:bg-blue-700 text-white px-4 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 transition shadow-md">
+            <!-- Botón Carrito (shrink-0 para que nunca se comprima) -->
+            <button onclick="toggleCart()" class="shrink-0 bg-slate-900 hover:bg-blue-700 text-white px-3.5 py-2.5 sm:px-4 sm:py-2.5 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-2 transition shadow-md">
                 <i class="fa-solid fa-cart-shopping"></i>
                 <span class="hidden sm:inline">Mi Pedido</span>
                 <span id="cart-badge" class="bg-amber-400 text-slate-950 text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
             </button>
         </div>
+
+        <!-- Barra de Accesos Rápidos exclusiva para Móvil con buen espaciado -->
+        <nav class="md:hidden border-t border-slate-100 bg-slate-50/90 px-4 py-2.5 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar text-xs font-bold text-slate-700">
+            <a href="#catalogo" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 shadow-2xs whitespace-nowrap">
+                Catálogo
+            </a>
+            <a href="#calculadora" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 shadow-2xs whitespace-nowrap flex items-center gap-1.5">
+                <i class="fa-solid fa-calculator text-blue-600"></i> Calculadora
+            </a>
+            <a href="#opiniones" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 shadow-2xs whitespace-nowrap flex items-center gap-1">
+                <i class="fa-solid fa-star text-amber-500"></i> Opiniones
+            </a>
+            <a href="#ubicacion" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 shadow-2xs whitespace-nowrap">
+                Sucursal
+            </a>
+        </nav>
     </header>
 
     <!-- Hero Section -->
-    <section class="paint-gradient text-white py-14 sm:py-20 px-4 relative overflow-hidden">
+    <section class="paint-gradient text-white py-12 sm:py-20 px-4 relative overflow-hidden">
         <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-10 items-center relative z-10">
             <div>
-                <div class="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-3.5 py-1 text-xs font-semibold mb-5 text-amber-300">
-                    <i class="fa-solid fa-star"></i> 4.9/5 en Google • Distribuidor Plavicon, El Galgo y Sanyo
+                <div class="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-3.5 py-1.5 text-xs font-semibold mb-5 text-amber-300">
+                    <i class="fa-solid fa-star"></i> 4.9/5 en Google • Plavicon, El Galgo y Sanyo
                 </div>
                 <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-4">
                     Renová tu casa, obra o piscina sin gastar de más.
@@ -78,7 +104,7 @@
                 <div class="grid grid-cols-3 gap-4 mt-10 pt-8 border-t border-white/15 text-xs sm:text-sm">
                     <div>
                         <p class="font-extrabold text-amber-400 text-lg">10% OFF</p>
-                        <p class="text-slate-300">Efectivo / Transferencia</p>
+                        <p class="text-slate-300">Efectivo / Transf.</p>
                     </div>
                     <div>
                         <p class="font-extrabold text-amber-400 text-lg">+2.000</p>
@@ -86,7 +112,7 @@
                     </div>
                     <div>
                         <p class="font-extrabold text-amber-400 text-lg">En el día</p>
-                        <p class="text-slate-300">Entregas en la zona</p>
+                        <p class="text-slate-300">Entregas en zona</p>
                     </div>
                 </div>
             </div>
@@ -227,9 +253,7 @@
         </div>
 
         <!-- Grilla de Productos (Renderizada con JS) -->
-        <div id="products-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <!-- Productos inyectados dinámicamente -->
-        </div>
+        <div id="products-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
     </section>
 
     <!-- Sección Sistema Tintométrico -->
@@ -268,7 +292,7 @@
         </div>
     </section>
 
-    <!-- SECCIÓN DE OPINIONES DE CLIENTES (Solo lectura, diseño limpio) -->
+    <!-- SECCIÓN DE OPINIONES DE CLIENTES -->
     <section id="opiniones" class="py-14 px-4 max-w-7xl mx-auto">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
             <div>
@@ -289,10 +313,7 @@
             </div>
         </div>
 
-        <!-- Grilla de Reseñas a ancho completo -->
-        <div id="reviews-list" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            <!-- Reseñas renderizadas por JS -->
-        </div>
+        <div id="reviews-list" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
     </section>
 
     <!-- Ubicación y Footer -->
@@ -330,7 +351,6 @@
     <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-50 hidden"></div>
     <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
         
-        <!-- Header Carrito -->
         <div class="p-5 bg-slate-900 text-white flex items-center justify-between">
             <div class="flex items-center gap-2.5">
                 <i class="fa-solid fa-cart-shopping text-amber-400"></i>
@@ -341,7 +361,6 @@
             </button>
         </div>
 
-        <!-- Barra de Envío Gratis Gamificada -->
         <div class="bg-blue-50 px-5 py-3 border-b border-blue-100">
             <p id="free-shipping-text" class="text-xs font-bold text-blue-900 mb-1.5">Sumá $85.000 para Envío GRATIS</p>
             <div class="w-full bg-blue-200 rounded-full h-2">
@@ -349,13 +368,9 @@
             </div>
         </div>
 
-        <!-- Lista de Items + Formulario de Checkout -->
         <div class="flex-1 overflow-y-auto p-5 space-y-6">
-            
-            <!-- Items del carrito -->
             <div id="cart-items-container" class="space-y-3"></div>
 
-            <!-- Cross-selling rápido en carrito -->
             <div id="cart-upsell" class="bg-amber-50 border border-amber-200 rounded-xl p-3 flex items-center justify-between gap-3">
                 <div>
                     <span class="text-[10px] font-extrabold uppercase text-amber-800 block">¿Te falta herramienta?</span>
@@ -366,7 +381,6 @@
                 </button>
             </div>
 
-            <!-- Datos del Cliente y Pago para WhatsApp -->
             <div id="checkout-form" class="border-t border-slate-200 pt-5 space-y-4">
                 <h4 class="font-extrabold text-sm text-slate-900 uppercase tracking-wider">Datos para coordinar entrega</h4>
                 
@@ -404,7 +418,6 @@
             </div>
         </div>
 
-        <!-- Footer Carrito con Total y Botón WhatsApp -->
         <div class="p-5 bg-slate-50 border-t border-slate-200 space-y-3">
             <div class="space-y-1 text-sm">
                 <div class="flex justify-between text-slate-600">
@@ -436,7 +449,6 @@
         const WHATSAPP_NUMBER = "5491136586205";
         const FREE_SHIPPING_THRESHOLD = 85000;
 
-        // PRODUCTOS CON IMÁGENES ESPECÍFICAS DE PINTURERÍA Y OBRA
         const products = [
             {
                 id: 1,
@@ -574,7 +586,6 @@
             }
         ];
 
-        // OPINIONES DE CLIENTES
         const reviews = [
             {
                 name: "Carlos Méndez",
@@ -616,7 +627,6 @@
 
         const formatARS = (num) => "$" + Math.round(num).toLocaleString('es-AR');
 
-        // RENDERIZAR CATÁLOGO CON IMÁGENES Y ESTRELLAS
         function renderProducts() {
             const grid = document.getElementById('products-grid');
             const search = document.getElementById('search-input').value.toLowerCase();
@@ -670,7 +680,6 @@
             });
         }
 
-        // RENDERIZAR OPINIONES
         function renderReviews() {
             const list = document.getElementById('reviews-list');
             list.innerHTML = reviews.map(r => {
@@ -711,7 +720,6 @@
             renderProducts();
         }
 
-        // CALCULADORA DE LITROS
         function calculatePaint() {
             const width = parseFloat(document.getElementById('calc-width').value) || 0;
             const height = parseFloat(document.getElementById('calc-height').value) || 0;
@@ -754,7 +762,6 @@
             toggleCart(true);
         }
 
-        // LÓGICA DEL CARRITO
         function addProductToCart(id, notify = true) {
             const product = products.find(p => p.id === id);
             if (!product) return;
@@ -892,7 +899,6 @@
             setTimeout(() => toast.classList.add('opacity-0'), 2500);
         }
 
-        // ENVÍO DE PEDIDO A WHATSAPP
         function sendOrderToWhatsApp() {
             if (cart.length === 0) {
                 alert("Agregá al menos un producto a tu pedido antes de enviarlo por WhatsApp.");
@@ -954,7 +960,6 @@
             window.open(whatsappUrl, '_blank');
         }
 
-        // INICIALIZACIÓN
         renderProducts();
         renderReviews();
         calculatePaint();
